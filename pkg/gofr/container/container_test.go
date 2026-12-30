@@ -607,6 +607,7 @@ func TestContainer_registerFrameworkMetrics_RegistersExpectedMetrics(t *testing.
 		"app_pubsub_subscribe_total_count",
 		"app_pubsub_subscribe_success_count",
 		"app_http_retry_count",
+		"app_http_rate_limit_exceeded_total",
 		"app_http_retry_budget_exhausted_total",
 		"app_circuit_open_count",
 	}
@@ -807,6 +808,7 @@ func newSnapshotContainer(t *testing.T) (*Container, *prometheus.Registry) {
 func touchAllFrameworkMetrics(ctx context.Context, m metrics.Manager) {
 	counters := []string{
 		"app_http_retry_count",
+		"app_http_rate_limit_exceeded_total",
 		"app_http_retry_budget_exhausted_total",
 		"app_pubsub_publish_total_count",
 		"app_pubsub_publish_success_count",
@@ -907,6 +909,7 @@ func frameworkMetricContract() map[string]metricContract {
 		"app_http_response":                     {"Response time of HTTP requests in seconds.", "histogram"},
 		"app_http_service_response":             {"Response time of HTTP service requests in seconds.", "histogram"},
 		"app_http_retry_count":                  {"Total number of retry events", "counter"},
+		"app_http_rate_limit_exceeded_total":    {"Total HTTP requests rejected by rate limiter", "counter"},
 		"app_http_retry_wait_seconds":           {"Time waited before each HTTP service retry in seconds.", "histogram"},
 		"app_http_retry_budget_exhausted_total": {"Total number of HTTP service retries skipped because the retry budget was spent.", "counter"},
 		"app_http_circuit_breaker_state":        {"Current state of the circuit breaker (0 for Closed, 1 for Open)", "gauge"},

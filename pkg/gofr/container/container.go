@@ -357,6 +357,7 @@ func (c *Container) registerFrameworkMetrics() {
 		c.Metrics().NewHistogram("app_http_response", "Response time of HTTP requests in seconds.", httpBuckets...)
 		c.Metrics().NewHistogram("app_http_service_response", "Response time of HTTP service requests in seconds.", httpBuckets...)
 		c.Metrics().NewCounter("app_http_retry_count", "Total number of retry events")
+		c.Metrics().NewCounter("app_http_rate_limit_exceeded_total", "Total HTTP requests rejected by rate limiter")
 
 		retryWaitBuckets := []float64{.01, .05, .1, .25, .5, 1, 2.5, 5, 10, 30}
 		c.Metrics().NewHistogram("app_http_retry_wait_seconds", "Time waited before each HTTP service retry in seconds.",
